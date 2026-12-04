@@ -34,7 +34,7 @@ const minutes = remarkPluginFrontmatter.minutesRead as number | undefined;
 ---
 
 <BaseLayout title={title} description={description || title} image={heroImage?.src} type="article">
-  <TableOfContents slot="sidebar" headings={headings} />
+  <TableOfContents slot="aside" headings={headings} />
 
   <article class="post" data-pagefind-body>
     <span hidden data-pagefind-meta={`date:${formatDate(pubDate)}`}></span>
@@ -254,7 +254,7 @@ const minutes = remarkPluginFrontmatter.minutesRead as number | undefined;
     font-size: 0.75rem;
   }
 
-  @media (max-width: 959px) {
+  @media (max-width: 1199px) {
     .toc-mobile {
       display: block;
       margin-top: 2rem;

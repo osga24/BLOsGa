@@ -16,10 +16,6 @@ import { SITE_AUTHOR, SITE_INTRO } from "@consts";
   </div>
 
   <SiteNav direction="vertical" />
-
-  <div class="sidebar-extra">
-    <slot />
-  </div>
 </aside>
 
 <style>
@@ -65,10 +61,6 @@ import { SITE_AUTHOR, SITE_INTRO } from "@consts";
     margin-top: 1.25rem;
   }
 
-  .sidebar-extra:empty {
-    display: none;
-  }
-
   @media (max-width: 959px) {
     .sidebar {
       gap: 0;
@@ -91,10 +83,6 @@ import { SITE_AUTHOR, SITE_INTRO } from "@consts";
 
     .actions-wrap {
       margin-top: 0;
-    }
-
-    .sidebar-extra {
-      display: none;
     }
   }
 </style>

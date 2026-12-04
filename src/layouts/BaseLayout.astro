@@ -35,14 +35,15 @@ const { wide = false, ...props } = Astro.props;
       ) : (
         <div class="shell">
           <div class="shell-side">
-            <Sidebar>
-              <slot name="sidebar" />
-            </Sidebar>
+            <Sidebar />
           </div>
           <main class="shell-main">
             <slot />
             <Footer />
           </main>
+          <div class="shell-aside">
+            <slot name="aside" />
+          </div>
         </div>
       )
     }
@@ -59,7 +60,8 @@ const { wide = false, ...props } = Astro.props;
     padding: 12vh 1.5rem 3rem;
   }
 
-  .shell-side {
+  .shell-side,
+  .shell-aside {
     position: sticky;
     top: 12vh;
     align-self: start;
@@ -68,8 +70,23 @@ const { wide = false, ...props } = Astro.props;
     scrollbar-width: none;
   }
 
-  .shell-side::-webkit-scrollbar {
+  .shell-side::-webkit-scrollbar,
+  .shell-aside::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Three columns: nav | content | toc — content stays centered */
+  @media (min-width: 1200px) {
+    .shell {
+      grid-template-columns: 13rem minmax(0, var(--content-width)) 13rem;
+      column-gap: clamp(3rem, 5vw, 5rem);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .shell-aside {
+      display: none;
+    }
   }
 
   .shell-main {
