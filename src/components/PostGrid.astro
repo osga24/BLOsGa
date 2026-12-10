@@ -69,15 +69,12 @@ const dotted = (d: Date) => formatDate(d).replaceAll("-", ".");
     grid-column: span 2;
   }
 
+  /* Hero images are 16:9 — match it so covers are never cropped */
   .card-media {
     position: relative;
-    height: 15rem;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--bg-soft);
-  }
-
-  .is-featured .card-media {
-    height: 23rem;
   }
 
   .card-img {
@@ -181,12 +178,6 @@ const dotted = (d: Date) => formatDate(d).replaceAll("-", ".");
 
     .is-featured {
       grid-column: auto;
-    }
-
-    .card-media,
-    .is-featured .card-media {
-      height: auto;
-      aspect-ratio: 16 / 9;
     }
 
     .card-title {
