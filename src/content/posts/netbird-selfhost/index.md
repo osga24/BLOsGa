@@ -51,7 +51,7 @@ Server 只負責「介紹大家認識」：Peer 透過它交換彼此的位址�
 CGNAT（Carrier-Grade NAT）是 ISP 那端再多做一層 NAT，讓很多用戶共用同一個公網 IP，手機網路大多是這樣，有些家用寬頻也是
 
 - **Client 在 CGNAT 後面**：沒問題，只是比較容易打洞失敗、改走 Relay，延遲高一點
-- **Server 在 CGNAT 後面**：不行，Server 要讓外面直接連進 TCP 443 跟 UDP 3478，CGNAT 上沒辦法做 Port Forward，只能跟 ISP 申請公網 IP，或改架在 VPS 上
+- **Server 在 CGNAT 後面**：不行，Server 要讓外面直接連進 TCP 443 跟 UDP 3478，CGNAT 上沒辦法做 Port Forward，只能跟 ISP 申請公網 IP、改架在 VPS 上，或是乾脆不自架，直接用官方的 [NetBird Cloud](https://netbird.io/)
 
 <div class="info">NetBird 分給 Peer 的 100.64.0.0/10 其實就是 RFC 6598 保留給 CGNAT 的共用位址，Tailscale 也是用這段</div>
 
@@ -92,6 +92,8 @@ NetBird Server 是跑在我其中一台 PVE 上的 VM：
 - 對外開 **TCP 443** 跟 **UDP 3478**，雲端主機記得連 Security Group 一起開
 
 <div class="info">TCP 80 不用對外開，Let's Encrypt 走 443 驗證，但主機上的 80 要空著給 Traefik</div>
+
+<div class="tip">沒有公網 IP 的話，也可以不自架 Server，直接用官方的 NetBird Cloud：控制平面跟 Relay 由官方代管，Client 照樣裝，netbird up 不用帶 --management-url，預設就會連到官方</div>
 
 ## 2. 跑安裝腳本
 
