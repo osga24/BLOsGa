@@ -5,7 +5,7 @@ heroImage: "hero.webp"
 description: "機器一多，每台都要 SSH 進去跑 docker compose 太累了，改用自架 Komodo 集中管理 Compose Stacks、從 Git 自動部署，再搭配 NetBird 讓伺服器不用對外開 Port"
 tags: ["Komodo", "Docker", "Self-hosted", "DevOps"]
 category: "dev"
-draft: true
+draft: false
 ---
 
 # 前言
