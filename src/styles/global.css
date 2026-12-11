@@ -27,7 +27,7 @@
   --ease: cubic-bezier(0.2, 0.65, 0.3, 0.9);
   --theme-duration: 0.32s;
   --radius: 0; /* square edges, as on osga.dev */
-  --content-width: 42rem;
+  --content-width: 48rem;
 }
 
 :root[data-theme="dark"] {
