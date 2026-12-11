@@ -13,7 +13,12 @@
   // Copy buttons
   const COPY = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
   const CHECK = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+  // The button lives in a wrapper, not in <pre>, so it stays put when the code scrolls sideways.
   article?.querySelectorAll("pre").forEach((pre) => {
+    const block = document.createElement("div");
+    block.className = "code-block";
+    const lang = pre.dataset.language;
+    if (lang && lang !== "plaintext") block.dataset.language = lang;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "copy-button";
@@ -30,7 +35,8 @@
         }, 1600);
       } catch {}
     });
-    pre.appendChild(button);
+    pre.replaceWith(block);
+    block.append(pre, button);
   });
 
   // Captions from alt text

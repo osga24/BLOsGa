@@ -186,6 +186,16 @@
   font-family: var(--font-mono);
 }
 
+/* Wrapper added by ArticleEnhance: holds the copy button and language label outside the scrolling <pre> */
+.prose .code-block {
+  position: relative;
+  margin: 1.6rem 0;
+}
+
+.prose .code-block > pre {
+  margin: 0;
+}
+
 :root[data-theme="dark"] .prose .astro-code,
 :root[data-theme="dark"] .prose .astro-code span {
   color: var(--shiki-dark) !important;
@@ -193,7 +203,8 @@
   font-weight: var(--shiki-dark-font-weight) !important;
 }
 
-.prose pre[data-language]:not([data-language="plaintext"])::after {
+.prose pre[data-language]:not([data-language="plaintext"])::after,
+.prose .code-block[data-language]::after {
   content: attr(data-language);
   position: absolute;
   top: 0.45rem;
@@ -207,7 +218,12 @@
   pointer-events: none;
 }
 
-.prose pre:hover::after {
+.prose .code-block > pre[data-language]::after {
+  content: none;
+}
+
+.prose pre:hover::after,
+.prose .code-block:hover::after {
   opacity: 0;
 }
 
@@ -230,7 +246,7 @@
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.prose pre:hover .copy-button,
+.prose .code-block:hover .copy-button,
 .copy-button:focus-visible {
   opacity: 1;
 }
@@ -368,9 +384,13 @@
     line-height: 1.85;
   }
 
-  .prose pre {
+  .prose pre,
+  .prose .code-block {
     margin-left: -1rem;
     margin-right: -1rem;
+  }
+
+  .prose pre {
     border-radius: 0;
     border-left: 0;
     border-right: 0;
