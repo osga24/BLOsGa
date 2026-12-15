@@ -26,7 +26,7 @@ heroImage: hero.png
 - 我把 blog 遷近 Obsidian，像此時此刻我正在用 Obsidian 編輯，十分舒適
 
 ## 開始減少使用 CLI
-像現在一樣，以往的我應該是在終端機透過 NeoVim 開啟這篇的 markdown 連編輯內容，但我現在正在使用 Obsidian 來撰寫
+像現在一樣，以往的我應該是在終端機透過 NeoVim 開啟這篇的 markdown 編輯內容，但我現在正在使用 Obsidian 來撰寫
 
 說來諷刺，上半年我才剛在 [SITCON](https://sitcon.org) 分享[在終端機上的 workflow](https://sitcon.org/2026/agenda/c1d927/)，現在的我卻打臉了自己
 
@@ -40,15 +40,15 @@ heroImage: hero.png
 ## DevFlow
 架了一個 [Netbird]( ../posts/netbird-selfhost/)，讓我可以快上連上一些我常住使用的環境，不用再額外開 VPN
 
-開了一台 VM，把所有專案丟上去，在上面套了習慣的 LazyVim config，作為像是高中用的 dev Space，並跑著 T3 Code，讓我可以方便直接使用，也不會讓 Agent 控制到我的筆電環境，丟給他一個空間隨便搞
+開了一台 VM，把所有專案丟上去，在上面套了習慣的 LazyVim config，作為像是高中用的 dev Space，並跑著 T3 Code，讓我可以方便直接使用，也不會讓 Agent 控制到我的筆電環境，丟給他一個空間隨便搞，哪怕他 `rm -rf /` 對我來說一定還是有損失但一定不是像在我筆電亂刪打案一樣的大
 
 # 最近使用
-- **T3 Code**
-	- 本來都在 Dev space 上開著 `tmux` 跑著 `claude rc`，使用 **T3 Code** 後讓我方便創建新的 session，也不會斷線就找不回紀錄，也不用開著 tmux 跑
+- [**T3 Code**](https://t3.codes/)
+	- 本來都在 Dev space 上開著 `tmux` 跑著 `claude rc`，使用 [**T3 Code**](https://t3.codes/) 後讓我方便創建新的 session，也不會斷線就找不回紀錄，也不用開著 tmux 跑
 - **Netbird**
 	- 我想我已經提過太多次他了，反正可以看[這篇文章 ]( ../posts/netbird-selfhost/)
 - **Yabai**
-	- 從 AeroSpace 兜兜轉轉最終回來了，詳情可以看[這篇文章](../posts/yabai-aerospace-yabai)
+	- 從 [AeroSpace](https://github.com/nikitabobko/AeroSpace) 兜兜轉轉最終回來了，詳情可以看[這篇文章](../posts/yabai-aerospace-yabai)
 - **Flipper Zero**
 	- 從高中就一直很想買個一個玩具，前陣子發現他終於可以台灣直送了，算下來比代購跟台灣現貨都滿便宜的，就跟 Chao 一起在凌晨兩點一起腦波弱團購了
 	![395](剛好跟%20Chao%20宜蘭出差直接面交.jpeg)
@@ -74,3 +74,9 @@ heroImage: hero.png
 - 發現下學期課表超空而且是在必修以外學分修完的情況下，所以想找個工作或實習能多利用這些時間
 - 把 VSCode 刪掉ㄌ
 
+# 最近在聽
+![](https://youtu.be/jFrJtmakn-M?si=Xs4SZ6IZ3t8nE-XM)
+
+![](https://youtu.be/ul84e7mmYck?si=H6P-G8hJPMwUpIbA)
+
+![](https://youtu.be/NgyNZqevJWA?si=quy6-oUSSKfXoGYe)
