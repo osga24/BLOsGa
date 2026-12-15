@@ -12,17 +12,24 @@ const posts = defineCollection({
     generateId: ({ entry }) => entry.replace(/\/index\.md$/, ""),
   }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      pubDate: z.coerce.date(),
-      updatedDate: blank(z.coerce.date().optional()),
-      description: blank(z.string().default("")),
-      heroImage: blank(image().optional()),
-      tags: blank(z.array(z.string()).default([])),
-      category: blank(z.string().optional()),
-      draft: blank(z.boolean().default(false)),
-      language: blank(z.string().optional()),
-    }),
+    z
+      .object({
+        title: blank(z.string().default("")),
+        pubDate: z.coerce.date(),
+        updatedDate: blank(z.coerce.date().optional()),
+        description: blank(z.string().default("")),
+        heroImage: blank(image().optional()),
+        tags: blank(z.array(z.string()).default([])),
+        category: blank(z.string().optional()),
+        draft: blank(z.boolean().default(false)),
+        language: blank(z.string().optional()),
+      })
+      // New notes from the Obsidian template start untitled: fine for drafts, not for published posts.
+      .refine((post) => post.draft || post.title.trim() !== "", {
+        path: ["title"],
+        message: "Published posts need a title",
+      })
+      .transform((post) => ({ ...post, title: post.title.trim() || "Untitled" })),
 });
 
 // The /now page (nownownow.com): a single note at the vault root, outside the posts list.
