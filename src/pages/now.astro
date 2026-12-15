@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ArticleEnhance from "@components/ArticleEnhance.astro";
@@ -9,10 +10,10 @@ const now = await getEntry("now", "now");
 if (!now) throw new Error("Missing src/content/posts/now.md");
 
 const { Content } = await render(now);
-const { title, description, updatedDate } = now.data;
+const { title, description, updatedDate, heroImage } = now.data;
 ---
 
-<BaseLayout title={title} description={description || title}>
+<BaseLayout title={title} description={description || title} image={heroImage?.src}>
   <article data-pagefind-body>
     <p class="meta-kicker" data-pagefind-ignore>
       Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
@@ -20,12 +21,21 @@ const { title, description, updatedDate } = now.data;
     <h1 class="page-title" data-pagefind-meta="title">{title}</h1>
     {description && <p class="page-lead">{description}</p>}
 
+    {
+      heroImage && (
+        <div class="post-hero">
+          <Image src={heroImage} alt={title} width={1200} loading="eager" />
+        </div>
+      )
+    }
+
     <div class="prose">
       <Content />
     </div>
 
     <p class="now-about text-muted" data-pagefind-ignore>
       <a href="https://nownownow.com/about">What is a now page?</a>
+      <a href="https://nownownow.com/TW">More now pages in Taiwan</a>
     </p>
   </article>
 
@@ -38,6 +48,9 @@ const { title, description, updatedDate } = now.data;
   }
 
   .now-about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
     margin-top: 3.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);

@@ -213,6 +213,21 @@ a.tag-chip:hover {
   font-size: 0.9rem;
 }
 
+/* Hero image under a post or page title */
+.post-hero {
+  margin: 2rem 0 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.post-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
 /* Theme-switch circle reveal (from osga.dev ThemeToggle) */
 :root::view-transition-group(root) {
   animation-duration: 560ms;
