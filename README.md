@@ -45,7 +45,7 @@ draft: false
 1. Obsidian →「開啟資料夾作為 vault」→ 選 `src/content/posts`
 2. 設定 → 第三方外掛 → 開啟，安裝並啟用 **Git**（Obsidian Git），設定已預先放好：只動這個資料夾、開啟時 pull、用 rebase 同步
 3. 新文章：新增資料夾 `<slug>`，裡面新增筆記 `index`，執行「範本：插入範本」選 `post`
-4. 圖片直接貼上，會存在文章同一個資料夾
+4. 圖片直接貼上，會存在文章同一個資料夾；連到其他文章直接用 Obsidian 插入連結，網站會轉成 `/posts/<slug>/`（標題連結也會轉）
 5. 寫完執行「Git: Commit-and-sync」，push 到 main 就上線；`draft: true` 只會在 `pnpm dev` 出現
 
 ### Now 頁面

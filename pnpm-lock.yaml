@@ -38,6 +38,9 @@ importers:
       astro-pagefind:
         specifier: ^2.0.1
         version: 2.0.1(astro@6.4.8(@types/node@24.19.2)(rollup@4.64.6)(yaml@2.9.1))
+      github-slugger:
+        specifier: ^2.0.0
+        version: 2.0.0
       mdast-util-to-string:
         specifier: ^4.0.0
         version: 4.0.0
