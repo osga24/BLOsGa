@@ -5,6 +5,7 @@ import icon from "astro-icon";
 import pagefind from "astro-pagefind";
 import { unified } from "@astrojs/markdown-remark";
 import { remarkReadingTime } from "./src/utils/remark-reading-time.mjs";
+import { remarkCallouts } from "./src/utils/remark-callouts.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,7 +18,7 @@ export default defineConfig({
   },
 
   markdown: {
-    processor: unified({ remarkPlugins: [remarkReadingTime] }),
+    processor: unified({ remarkPlugins: [remarkReadingTime, remarkCallouts] }),
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },
       wrap: false,

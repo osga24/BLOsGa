@@ -291,7 +291,7 @@
   border-bottom-color: var(--line-strong);
 }
 
-/* Callouts: <div class="info|note|tip|success|warning|danger"> */
+/* Callouts: <div class="info|note|tip|success|warning|danger"> or > [!type] Title */
 .prose :is(.info, .note, .tip, .success, .warning, .danger) {
   --callout: var(--accent);
   margin: 1.6rem 0;
@@ -357,6 +357,11 @@
 }
 .prose .danger::before {
   content: "Danger";
+}
+.prose :is(.info, .note, .tip, .success, .warning, .danger)[data-title]::before {
+  content: attr(data-title);
+  text-transform: none;
+  letter-spacing: 0.04em;
 }
 
 :root[data-theme="dark"] .prose .info {

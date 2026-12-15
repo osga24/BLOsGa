@@ -1,0 +1,9 @@
+{
+  "commitMessage": "post: update {{date}}",
+  "autoCommitMessage": "post: update {{date}}",
+  "commitDateFormat": "YYYY-MM-DD HH:mm",
+  "autoPullOnBoot": true,
+  "pullBeforePush": true,
+  "syncMethod": "rebase",
+  "limitToVault": true
+}

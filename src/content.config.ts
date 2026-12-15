@@ -2,6 +2,9 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+// Obsidian writes empty properties as null; treat them as missing.
+const blank = <T extends z.ZodType>(schema: T) => z.preprocess((v) => v ?? undefined, schema);
+
 const posts = defineCollection({
   loader: glob({
     pattern: "**/index.md",
@@ -12,13 +15,13 @@ const posts = defineCollection({
     z.object({
       title: z.string(),
       pubDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
-      description: z.string().default(""),
-      heroImage: image().optional(),
-      tags: z.array(z.string()).default([]),
-      category: z.string().optional(),
-      draft: z.boolean().default(false),
-      language: z.string().optional(),
+      updatedDate: blank(z.coerce.date().optional()),
+      description: blank(z.string().default("")),
+      heroImage: blank(image().optional()),
+      tags: blank(z.array(z.string()).default([])),
+      category: blank(z.string().optional()),
+      draft: blank(z.boolean().default(false)),
+      language: blank(z.string().optional()),
     }),
 });
 

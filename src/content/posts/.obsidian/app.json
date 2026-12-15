@@ -1,0 +1,11 @@
+{
+  "vimMode": true,
+  "attachmentFolderPath": "./",
+  "newFileLocation": "current",
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "strictLineBreaks": true,
+  "showInlineTitle": false,
+  "propertiesInDocument": "visible"
+}

@@ -1,0 +1,12 @@
+{
+  "types": {
+    "title": "text",
+    "description": "text",
+    "pubDate": "date",
+    "updatedDate": "date",
+    "heroImage": "text",
+    "category": "text",
+    "draft": "checkbox",
+    "language": "text"
+  }
+}

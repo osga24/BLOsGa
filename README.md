@@ -36,7 +36,17 @@ draft: false
 ---
 ```
 
-提示框：`<div class="info|note|tip|success|warning|danger">…</div>`，樣式在 `src/styles/prose.css`。
+提示框：`> [!tip] 標題`（Obsidian / GitHub callout 語法）或 `<div class="info|note|tip|success|warning|danger">…</div>`，樣式在 `src/styles/prose.css`。
+
+### 用 Obsidian 寫
+
+`src/content/posts` 本身就是一個 vault，設定都在 `.obsidian/`。
+
+1. Obsidian →「開啟資料夾作為 vault」→ 選 `src/content/posts`
+2. 設定 → 第三方外掛 → 開啟，安裝並啟用 **Git**（Obsidian Git），設定已預先放好：只動這個資料夾、開啟時 pull、用 rebase 同步
+3. 新文章：新增資料夾 `<slug>`，裡面新增筆記 `index`，執行「範本：插入範本」選 `post`
+4. 圖片直接貼上，會存在文章同一個資料夾
+5. 寫完執行「Git: Commit-and-sync」，push 到 main 就上線；`draft: true` 只會在 `pnpm dev` 出現
 
 ## 結構
 
