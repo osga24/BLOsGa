@@ -1,7 +1,7 @@
 ---
 import SiteNav from "@components/SiteNav.astro";
 import SocialActions from "@components/SocialActions.astro";
-import { SITE_AUTHOR, SITE_INTRO } from "@consts";
+import { SITE_AUTHOR, SITE_INTRO, SITE_TITLE } from "@consts";
 
 type Props = { postCount: number; since: number };
 const { postCount, since } = Astro.props;
@@ -9,7 +9,7 @@ const { postCount, since } = Astro.props;
 
 <header class="home-header">
   <div class="brand-block">
-    <a class="wordmark reveal" href="/" aria-label="BLOsGa 首頁">
+    <a class="wordmark reveal" href="/" aria-label={`${SITE_TITLE} 首頁`}>
       {SITE_AUTHOR}<span class="wordmark-path">/blog</span>
     </a>
     <p class="tagline reveal">{SITE_INTRO}</p>

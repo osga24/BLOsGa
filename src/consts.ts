@@ -1,4 +1,4 @@
-export const SITE_TITLE = "BLOsGa";
+export const SITE_TITLE = "OsGa/blog";
 export const SITE_AUTHOR = "OsGa";
 export const SITE_DESCRIPTION = "OsGa 的部落格 — 紀錄技術、資安與生活";
 export const SITE_INTRO = "紀錄技術、資安與生活。";

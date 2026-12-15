@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Search from "@components/Search.astro";
+import { SITE_TITLE } from "@consts";
 ---
 
-<BaseLayout title="Search" description="搜尋 BLOsGa 的所有文章">
+<BaseLayout title="Search" description={`搜尋 ${SITE_TITLE} 的所有文章`}>
   <header class="search-head">
     <h1 class="page-title">Search</h1>
     <p class="page-lead">搜尋所有文章的標題與內容，支援中英文關鍵字。</p>

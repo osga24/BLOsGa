@@ -1,12 +1,12 @@
 ---
 import SiteNav from "@components/SiteNav.astro";
 import SocialActions from "@components/SocialActions.astro";
-import { SITE_AUTHOR, SITE_INTRO } from "@consts";
+import { SITE_AUTHOR, SITE_INTRO, SITE_TITLE } from "@consts";
 ---
 
 <aside class="sidebar">
   <div class="sidebar-top">
-    <a class="brand" href="/" aria-label="BLOsGa 首頁">
+    <a class="brand" href="/" aria-label={`${SITE_TITLE} 首頁`}>
       <span class="wordmark">{SITE_AUTHOR}<span class="wordmark-path">/blog</span></span>
     </a>
     <p class="intro">{SITE_INTRO}</p>
