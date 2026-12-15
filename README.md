@@ -50,7 +50,7 @@ draft: false
 
 ### Now 頁面
 
-`/now/`（[now page](https://nownownow.com/about)）的內容在 vault 根目錄的 `now.md`，改完記得更新 `updatedDate`。
+`/now/`（[now page](https://nownownow.com/about)）的內容在 vault 的 `now/index.md`，圖片放同一個資料夾，改完記得更新 `updatedDate`。
 
 ## 結構
 

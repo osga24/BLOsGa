@@ -7,7 +7,7 @@ import { formatDate } from "@utils/posts";
 import "@styles/prose.css";
 
 const now = await getEntry("now", "now");
-if (!now) throw new Error("Missing src/content/posts/now.md");
+if (!now) throw new Error("Missing src/content/posts/now/index.md");
 
 const { Content } = await render(now);
 const { title, description, updatedDate, heroImage } = now.data;
