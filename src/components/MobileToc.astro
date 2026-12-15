@@ -1,0 +1,50 @@
+---
+import type { MarkdownHeading } from "astro";
+import TableOfContents from "@components/TableOfContents.astro";
+
+type Props = { headings: MarkdownHeading[] };
+
+const { headings } = Astro.props;
+const hasToc = headings.filter((h) => h.depth <= 3).length > 1;
+---
+
+{
+  hasToc && (
+    <details class="toc-mobile" data-pagefind-ignore>
+      <summary>目錄</summary>
+      <TableOfContents headings={headings} />
+    </details>
+  )
+}
+
+<style>
+  .toc-mobile {
+    display: none;
+  }
+
+  /* Below three columns the sidebar TOC is hidden, so show it inline. */
+  @media (max-width: 1199px) {
+    .toc-mobile {
+      display: block;
+      margin-top: 2rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .toc-mobile summary {
+      cursor: pointer;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .toc-mobile[open] summary {
+      margin-bottom: 0.9rem;
+    }
+
+    .toc-mobile :global(.toc-title) {
+      display: none;
+    }
+  }
+</style>

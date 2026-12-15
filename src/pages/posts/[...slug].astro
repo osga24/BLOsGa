@@ -5,6 +5,7 @@ import { render } from "astro:content";
 import { Icon } from "astro-icon/components";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import TableOfContents from "@components/TableOfContents.astro";
+import MobileToc from "@components/MobileToc.astro";
 import ArticleEnhance from "@components/ArticleEnhance.astro";
 import { formatDate, getPosts, type Post } from "@utils/posts";
 import "@styles/prose.css";
@@ -29,7 +30,6 @@ type Props = { post: Post; newer?: Post; older?: Post; related: Post[] };
 const { post, newer, older, related } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const { title, description, pubDate, updatedDate, heroImage, tags, category } = post.data;
-const hasToc = headings.filter((h) => h.depth <= 3).length > 1;
 const minutes = remarkPluginFrontmatter.minutesRead as number | undefined;
 ---
 
@@ -64,14 +64,7 @@ const minutes = remarkPluginFrontmatter.minutesRead as number | undefined;
       )
     }
 
-    {
-      hasToc && (
-        <details class="toc-mobile" data-pagefind-ignore>
-          <summary>目錄</summary>
-          <TableOfContents headings={headings} />
-        </details>
-      )
-    }
+    <MobileToc headings={headings} />
 
     <div class="prose">
       <Content />
@@ -165,10 +158,6 @@ const minutes = remarkPluginFrontmatter.minutesRead as number | undefined;
     color: var(--muted);
   }
 
-  .toc-mobile {
-    display: none;
-  }
-
   .prose {
     margin-top: 2.5rem;
   }
@@ -238,31 +227,6 @@ const minutes = remarkPluginFrontmatter.minutesRead as number | undefined;
   .related-link time {
     flex-shrink: 0;
     font-size: 0.75rem;
-  }
-
-  @media (max-width: 1199px) {
-    .toc-mobile {
-      display: block;
-      margin-top: 2rem;
-      padding: 0.8rem 1rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .toc-mobile summary {
-      cursor: pointer;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-
-    .toc-mobile[open] summary {
-      margin-bottom: 0.9rem;
-    }
-
-    .toc-mobile :global(.toc-title) {
-      display: none;
-    }
   }
 
   @media (max-width: 520px) {

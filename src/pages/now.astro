@@ -3,17 +3,21 @@ import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ArticleEnhance from "@components/ArticleEnhance.astro";
+import TableOfContents from "@components/TableOfContents.astro";
+import MobileToc from "@components/MobileToc.astro";
 import { formatDate } from "@utils/posts";
 import "@styles/prose.css";
 
 const now = await getEntry("now", "now");
 if (!now) throw new Error("Missing src/content/posts/now/index.md");
 
-const { Content } = await render(now);
+const { Content, headings } = await render(now);
 const { title, description, updatedDate, heroImage } = now.data;
 ---
 
 <BaseLayout title={title} description={description || title} image={heroImage?.src}>
+  <TableOfContents slot="aside" headings={headings} />
+
   <article data-pagefind-body>
     <p class="meta-kicker" data-pagefind-ignore>
       Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
@@ -28,6 +32,8 @@ const { title, description, updatedDate, heroImage } = now.data;
         </div>
       )
     }
+
+    <MobileToc headings={headings} />
 
     <div class="prose">
       <Content />
