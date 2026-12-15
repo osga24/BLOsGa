@@ -28,11 +28,49 @@ heroImage: hero.png
 ## 開始減少使用 CLI
 像現在一樣，以往的我應該是在終端機透過 NeoVim 開啟這篇的 markdown 連編輯內容，但我現在正在使用 Obsidian 來撰寫
 
-說來諷刺，上半年我才剛在 [SITCON](sitcon.org) 分享[在終端機上的 workflow](https://sitcon.org/2026/agenda/c1d927/)，現在的我卻打臉了自己
+說來諷刺，上半年我才剛在 [SITCON](https://sitcon.org) 分享[在終端機上的 workflow](https://sitcon.org/2026/agenda/c1d927/)，現在的我卻打臉了自己
 
 我發現我被束縛的是 LazyVim 的 HotKey，跟 Vim 的操作邏輯，不過當我在像是 Obsidian、Zed 體驗完他們的 Vim mode 後，對我來說再轉移上不需要太過困難，甚至像是在撰寫文章內容時，介面也比較 Clean，畢竟 TUI 的渲染還是有限的，老實說之前用 LazyVim 寫文章常常會亂掉或眼花
 
 不過這也不代表我不再使用 LazyVim，現在我寫專案、編輯檔案我還是優先從終端機上操作，並直接使用 LazyVim，只是其他狀況就會**因地制宜**
 
 ## 我的手機
-一直想找個時間撰寫一篇文章分享我的 iPhone 桌布，現在這邊放給大家看看，之後可以期待期待
+一直想找個時間撰寫一篇文章分享我的 iPhone 桌面，之後可以補一下簡單分享
+
+## DevFlow
+架了一個 [Netbird]( ../posts/netbird-selfhost/)，讓我可以快上連上一些我常住使用的環境，不用再額外開 VPN
+
+開了一台 VM，把所有專案丟上去，在上面套了習慣的 LazyVim config，作為像是高中用的 dev Space，並跑著 T3 Code，讓我可以方便直接使用，也不會讓 Agent 控制到我的筆電環境，丟給他一個空間隨便搞
+
+# 最近使用
+- **T3 Code**
+	- 本來都在 Dev space 上開著 `tmux` 跑著 `claude rc`，使用 **T3 Code** 後讓我方便創建新的 session，也不會斷線就找不回紀錄，也不用開著 tmux 跑
+- **Netbird**
+	- 我想我已經提過太多次他了，反正可以看[這篇文章 ]( ../posts/netbird-selfhost/)
+- **Yabai**
+	- 從 AeroSpace 兜兜轉轉最終回來了，詳情可以看[這篇文章](../posts/yabai-aerospace-yabai)
+- **Flipper Zero**
+	- 從高中就一直很想買個一個玩具，前陣子發現他終於可以台灣直送了，算下來比代購跟台灣現貨都滿便宜的，就跟 Chao 一起在凌晨兩點一起腦波弱團購了
+	![395](剛好跟%20Chao%20宜蘭出差直接面交.jpeg)
+	- 目前使用紀錄
+		- 簡報筆
+		- 在別人打傳說、王者的時候 Popup 他 iPhone
+		- 關冷氣和投影機
+		- 跟 HackerCat 聊到天（
+- 宜得利買的新水壺
+	- HITCON 杯杯終於能退役了， 500ml 有時候想買手搖都裝不了，全家大杯咖啡都要先蔌一口不然會 overflow
+	- 700 ml 配上極簡的外觀讓我有一種質感 boy 的優越感，其實逛到好幾次了，在前幾日終於下手了，我直接愛上喝水
+- **[Nape Pro](https://www.keychron.com.tw/products/keychron-nape-pro-wireless-trackball-mouse?srsltid=AY6E963gBdGV709TqFzHBMXF5t_Nxotb5e4bpxnsDnBybB18dUNWK2mB)**
+	- 之前看到有人在日本發明展就很期待了
+	- 結果在嘖嘖預購完後，過了一陣子剛好光華有展示就去摸了一下，跟想像中有滿大落差的
+	- 不過我現在還在使用，還是不錯用，但如果再給我一次機會的話我會直接買 [ERGO M575S](https://www.logitech.com/zh-tw/shop/p/ergo-m575s-wireless-trackball.910-007031)
+# 最近還忙啥
+- 持續維護自己接的小案子並擴充功能順便尋習
+- 增加不同工具輔助自己同時學習技各項新的技術
+- 十一月挑戰每個禮拜都離開斗六（三周台北、一周台中）
+- 把學校一些案子處理了差不多了、還有億些
+- OSCP 開通了，該找時間認真投入
+- 期末的各種專案和報告還有複習考試
+- 發現下學期課表超空而且是在必修以外學分修完的情況下，所以想找個工作或實習能多利用這些時間
+- 把 VSCode 刪掉ㄌ
+
