@@ -25,4 +25,14 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { posts };
+// The /now page (nownownow.com): a single note at the vault root, outside the posts list.
+const now = defineCollection({
+  loader: glob({ pattern: "now.md", base: "./src/content/posts" }),
+  schema: z.object({
+    title: blank(z.string().default("Now")),
+    updatedDate: z.coerce.date(),
+    description: blank(z.string().default("")),
+  }),
+});
+
+export const collections = { posts, now };

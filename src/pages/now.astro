@@ -1,0 +1,55 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ArticleEnhance from "@components/ArticleEnhance.astro";
+import { formatDate } from "@utils/posts";
+import "@styles/prose.css";
+
+const now = await getEntry("now", "now");
+if (!now) throw new Error("Missing src/content/posts/now.md");
+
+const { Content } = await render(now);
+const { title, description, updatedDate } = now.data;
+---
+
+<BaseLayout title={title} description={description || title}>
+  <article data-pagefind-body>
+    <p class="meta-kicker" data-pagefind-ignore>
+      Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+    </p>
+    <h1 class="page-title" data-pagefind-meta="title">{title}</h1>
+    {description && <p class="page-lead">{description}</p>}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <p class="now-about text-muted" data-pagefind-ignore>
+      <a href="https://nownownow.com/about">What is a now page?</a>
+    </p>
+  </article>
+
+  <ArticleEnhance />
+</BaseLayout>
+
+<style>
+  .prose {
+    margin-top: 2.5rem;
+  }
+
+  .now-about {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.75rem;
+  }
+
+  .now-about a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .now-about a:hover {
+    color: var(--text);
+  }
+</style>

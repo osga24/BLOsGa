@@ -48,13 +48,17 @@ draft: false
 4. 圖片直接貼上，會存在文章同一個資料夾
 5. 寫完執行「Git: Commit-and-sync」，push 到 main 就上線；`draft: true` 只會在 `pnpm dev` 出現
 
+### Now 頁面
+
+`/now/`（[now page](https://nownownow.com/about)）的內容在 vault 根目錄的 `now.md`，改完記得更新 `updatedDate`。
+
 ## 結構
 
 ```
 src/
 ├── components/   HomeHeader、PostGrid、CommunityCard、Sidebar、Search、TableOfContents…
 ├── layouts/      BaseLayout（首頁卡片網格 / 內頁側欄）
-├── pages/        /、/posts/[slug]/、/tags/、/category/、/search/
+├── pages/        /、/posts/[slug]/、/tags/、/category/、/now/、/search/
 ├── styles/       global.css（設計 token）、prose.css（文章排版）
 └── consts.ts     站名、導覽、社群連結
 ```
