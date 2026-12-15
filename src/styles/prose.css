@@ -134,6 +134,10 @@
   cursor: zoom-in;
 }
 
+.prose a img {
+  cursor: inherit;
+}
+
 .prose figure {
   margin: 1.75rem 0;
 }
@@ -147,6 +151,114 @@
   text-align: center;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* Embeds from a lone ![](url) line: YouTube player and GitHub repo card (remark-embeds.mjs) */
+.prose .embed-frame {
+  aspect-ratio: 16 / 9;
+  background: var(--bg-soft);
+}
+
+.prose .embed.is-vertical .embed-frame {
+  aspect-ratio: 9 / 16;
+  max-width: 20rem;
+  margin-inline: auto;
+}
+
+.prose .embed-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.prose .repo-card {
+  display: flex;
+  margin: 1.6rem 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.prose .repo-card:hover {
+  color: var(--muted);
+  border-color: var(--line-strong);
+}
+
+.repo-card-body {
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.15rem;
+}
+
+.prose .repo-card-image {
+  flex: 0 0 13rem;
+  width: 13rem;
+  margin: 0;
+  object-fit: cover;
+  border-left: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.prose .repo-card svg {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.repo-card-name {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.repo-card:hover .repo-card-name {
+  color: var(--accent);
+}
+
+.repo-card-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.repo-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.repo-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+@media (max-width: 520px) {
+  .prose .repo-card {
+    flex-direction: column;
+  }
+
+  .prose .repo-card-image {
+    order: -1;
+    flex-basis: auto;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
 }
 
 /* Inline code */

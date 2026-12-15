@@ -7,6 +7,7 @@ import { unified } from "@astrojs/markdown-remark";
 import { remarkReadingTime } from "./src/utils/remark-reading-time.mjs";
 import { remarkCallouts } from "./src/utils/remark-callouts.mjs";
 import { remarkObsidianLinks } from "./src/utils/remark-obsidian-links.mjs";
+import { remarkEmbeds } from "./src/utils/remark-embeds.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,7 +20,7 @@ export default defineConfig({
   },
 
   markdown: {
-    processor: unified({ remarkPlugins: [remarkReadingTime, remarkCallouts, remarkObsidianLinks] }),
+    processor: unified({ remarkPlugins: [remarkReadingTime, remarkCallouts, remarkObsidianLinks, remarkEmbeds] }),
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },
       wrap: false,

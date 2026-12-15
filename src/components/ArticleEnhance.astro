@@ -58,6 +58,7 @@
   const dialogImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
   if (dialog && dialogImg) {
     document.querySelectorAll<HTMLImageElement>(".prose img, .post-hero img").forEach((img) => {
+      if (img.closest("a")) return; // a linked image follows its link
       img.addEventListener("click", () => {
         dialogImg.src = img.currentSrc || img.src;
         dialogImg.alt = img.alt;
