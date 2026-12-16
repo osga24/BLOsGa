@@ -1,6 +1,6 @@
 ---
 title: /NOW
-updatedDate: 2026-12-15
+updatedDate: 2026-12-16
 description: 我最近在忙什麼
 heroImage: hero.png
 ---
@@ -41,6 +41,13 @@ heroImage: hero.png
 架了一個 [Netbird]( ../posts/netbird-selfhost/)，讓我可以快上連上一些我常住使用的環境，不用再額外開 VPN
 
 開了一台 VM，把所有專案丟上去，在上面套了習慣的 LazyVim config，作為像是高中用的 dev Space，並跑著 T3 Code，讓我可以方便直接使用，也不會讓 Agent 控制到我的筆電環境，丟給他一個空間隨便搞，哪怕他 `rm -rf /` 對我來說一定還是有損失但一定不是像在我筆電亂刪打案一樣的大
+
+## Without LINE
+我很高興我常駐的筆友（線上版）跟我從 IG 轉移到 LINE 又轉移到 Telegram，讓我不那麼常需要打開 LINE 在我的電腦上，不過我們還是有在使用啦（僅剩 LINE PAY 轉帳跟 Telegram 節點爛掉）
+
+比較他人來說我對這套軟體沒有那麼大的厭惡，但他在電腦端的一些小問題還是時常讓我覺得煩躁（像是複製常常複製不到，需要多按幾遍）
+
+很多工作上的聯絡也都還是離不開這款軟體，所以現在幾乎是把它定位成轉帳軟體跟工作通訊軟體w（是說前陣子九合一大選發現上面可以看戰況，滿方便的）
 
 # 最近使用
 - [**T3 Code**](https://t3.codes/)
