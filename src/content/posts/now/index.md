@@ -49,6 +49,8 @@ heroImage: hero.png
 
 很多工作上的聯絡也都還是離不開這款軟體，所以現在幾乎是把它定位成轉帳軟體跟工作通訊軟體w（是說前陣子九合一大選發現上面可以看戰況，滿方便的）
 
+## 在某些情況開始喜歡 Lightmode
+就只是因為有些平台的 Lightmode 比較好看，或是有時候白色的背景比較好閱讀
 # 最近使用
 - [**T3 Code**](https://t3.codes/)
 	- 本來都在 Dev space 上開著 `tmux` 跑著 `claude rc`，使用 [**T3 Code**](https://t3.codes/) 後讓我方便創建新的 session，也不會斷線就找不回紀錄，也不用開著 tmux 跑
