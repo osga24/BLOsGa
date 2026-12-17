@@ -1,0 +1,126 @@
+/* ============================================================
+   /rss.xml in a browser: plain XML + CSS (Chrome no longer runs XSLT).
+   Colours mirror the tokens in global.css.
+   ============================================================ */
+@import url("https://font.emtech.cc/css/ChillRoundGothic/400");
+@import url("https://font.emtech.cc/css/ChillRoundGothic/700");
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+rss {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f1e3, #151515);
+  --text: light-dark(#151515, #f7f1e3);
+  --text-body: light-dark(#2f322f, #d6d0c3);
+  --muted: light-dark(#666b67, #a59f93);
+  --line: light-dark(rgba(73, 89, 84, 0.22), rgba(199, 209, 204, 0.16));
+  --selection: light-dark(rgba(73, 89, 84, 0.2), rgba(199, 209, 204, 0.2));
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: "JetBrains Mono", "ChillRoundGothic", ui-monospace, "PingFang TC", "Noto Sans TC",
+    "Microsoft JhengHei", sans-serif;
+  --font-body: "ChillRoundGothic", -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei",
+    sans-serif;
+
+  display: block;
+  padding: clamp(2.5rem, 8vw, 5rem) 1.25rem;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.7 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+channel,
+channel > title,
+channel > description,
+channel > link {
+  display: block;
+}
+
+channel {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+channel > title {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.3;
+}
+
+channel > description {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  color: var(--text-body);
+}
+
+channel > link {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+language,
+guid,
+item > link,
+channel > link[rel] {
+  display: none;
+}
+
+item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+item:first-of-type {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+item > title,
+item > description,
+item > pubDate {
+  flex-basis: 100%;
+}
+
+/* RFC 822 dates: the first 16 monospace columns are "Thu, 10 Dec 2026"; the time is always midnight. */
+item > pubDate {
+  order: -1;
+  max-width: 16ch;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 0.8125rem/1.6 var(--font-mono);
+  color: var(--muted);
+}
+
+item > title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+item > description {
+  font-family: var(--font-body);
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+item > category {
+  order: 1;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
