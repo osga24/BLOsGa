@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ArticleEnhance from "@components/ArticleEnhance.astro";
+import TableOfContents from "@components/TableOfContents.astro";
+import MobileToc from "@components/MobileToc.astro";
+import { getNowVersions } from "@utils/posts";
+import hero from "../../content/posts/now/hero.png";
+import "@styles/prose.css";
+
+// /now/ shows the newest version; every version also keeps its own page at /now/archive/<date>/.
+export async function getStaticPaths() {
+  const versions = await getNowVersions();
+  const [latest] = versions;
+  if (!latest) throw new Error("Add a /now version at src/content/posts/now/archive/<YYYY-MM-DD>/index.md");
+  const count = versions.length;
+
+  return [
+    { params: { version: undefined }, props: { entry: latest, latest, count } },
+    ...versions.map((entry) => ({ params: { version: `archive/${entry.id}` }, props: { entry, latest, count } })),
+  ];
+}
+
+type Props = {
+  entry: CollectionEntry<"now">;
+  latest: CollectionEntry<"now">;
+  count: number;
+};
+
+const { entry, latest, count } = Astro.props;
+const live = Astro.params.version === undefined;
+const { Content, headings } = await render(entry);
+const { title, description } = entry.data;
+---
+
+<BaseLayout
+  title={live ? title : `${title} · ${entry.id}`}
+  description={description || title}
+  image={hero.src}
+>
+  <TableOfContents slot="aside" headings={headings} />
+
+  <article data-pagefind-body={live ? "" : undefined}>
+    <p class="meta-kicker" data-pagefind-ignore>
+      {entry.id === latest.id ? "Updated" : "Archived"} <time datetime={entry.id}>{entry.id}</time>
+    </p>
+    <h1 class="page-title" data-pagefind-meta="title">{title}</h1>
+    {description && <p class="page-lead">{description}</p>}
+
+    {
+      live && (
+        <div class="post-hero">
+          <Image src={hero} alt={title} width={1200} loading="eager" />
+        </div>
+      )
+    }
+
+    <MobileToc headings={headings} />
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <a class="archive-link" href="/now/archive/" data-pagefind-ignore>
+      <span>Archive</span>
+      <span class="archive-count">{String(count).padStart(2, "0")}</span>
+    </a>
+
+    <p class="now-about text-muted" data-pagefind-ignore>
+      <a href="https://nownownow.com/about">What is a now page?</a>
+      <a href="https://nownownow.com/TW">More now pages in Taiwan</a>
+    </p>
+  </article>
+
+  <ArticleEnhance />
+</BaseLayout>
+
+<style>
+  .prose {
+    margin-top: 2.5rem;
+  }
+
+  .archive-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 3.5rem;
+    padding: 0.85rem 0;
+    border-block: 1px solid var(--line);
+    font-size: 0.92rem;
+    transition: color var(--theme-duration) var(--ease);
+  }
+
+  .archive-link:hover {
+    color: var(--accent);
+  }
+
+  .archive-count {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .archive-link + .now-about {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .now-about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.75rem;
+  }
+
+  .now-about a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .now-about a:hover {
+    color: var(--text);
+  }
+</style>

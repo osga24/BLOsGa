@@ -1,0 +1,81 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getNowVersions } from "@utils/posts";
+
+const versions = await getNowVersions();
+const [latest] = versions;
+const years = Map.groupBy(versions, (entry) => entry.id.slice(0, 4));
+---
+
+<BaseLayout title="Now Archive" description="/now 的每一個版本">
+  <header class="archive-head">
+    <h1 class="page-title">Archive</h1>
+    <p class="page-lead">{versions.length} 個版本</p>
+  </header>
+
+  {
+    [...years].map(([year, entries]) => (
+      <section class="archive-year" aria-labelledby={`year-${year}`}>
+        <h2 id={`year-${year}`} class="archive-year-title">
+          {year}
+        </h2>
+        <ul class="divided-list">
+          {entries.map((entry) => (
+            <li>
+              <a class="archive-row" href={`/now/archive/${entry.id}/`}>
+                <time datetime={entry.id}>{entry.id.replace(`${year}-`, "")}</time>
+                {entry.data.description !== latest?.data.description && (
+                  <span class="archive-note">{entry.data.description}</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .archive-head {
+    margin-bottom: 2.5rem;
+  }
+
+  .archive-year + .archive-year {
+    margin-top: 2.5rem;
+  }
+
+  .archive-year-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .archive-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.85rem 0;
+    font-size: 0.92rem;
+  }
+
+  .archive-row time {
+    flex-shrink: 0;
+    transition: color var(--theme-duration) var(--ease);
+  }
+
+  .archive-row:hover time {
+    color: var(--accent);
+  }
+
+  .archive-note {
+    overflow: hidden;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

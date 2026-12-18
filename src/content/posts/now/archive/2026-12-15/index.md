@@ -1,8 +1,6 @@
 ---
 title: /NOW
-updatedDate: 2026-12-16
 description: 我最近在忙什麼
-heroImage: hero.png
 ---
 # NowNowNow
 
@@ -56,13 +54,13 @@ heroImage: hero.png
 	- 本來都在 Dev space 上開著 `tmux` 跑著 `claude rc`，使用 [**T3 Code**](https://t3.codes/) 後讓我方便創建新的 session，也不會斷線就找不回紀錄，也不用開著 tmux 跑
 - **Netbird**
 	- 我想我已經提過太多次他了，反正可以看[這篇文章 ]( ../posts/netbird-selfhost/)
-- [Chord](https://github.com/KeyChord/Chord)
+- **[Chord](https://github.com/KeyChord/Chord)**
 	- 我已經發過一篇文章在分享他了 → [傳送門](https://www.threads.com/@osga.dev/post/DeoH_0-kaFM)
 	- 一個我很喜歡的創作者 **[Leon Si](https://www.threads.com/@leonsilicon)**，做的工具，可以把各個軟體的 Hotkey 透過同一套邏輯來操作，我同時把我再 LazyVim 常使用、難轉的肌肉記憶操作，透過這套工具讓我在 Zed 也能用差不多的操作達到一樣的目標
 	- 不過有個缺點是 CapsLock 會被佔用到，是說最近新版本好像能改掉 HotKey 了，不過我太早開始使用已經習慣了
 		
 		![](https://github.com/KeyChord/Chord)
-- [靈犀注音 0c](https://0c.biggo.com/)
+- **[靈犀注音 0c](https://0c.biggo.com/)**
 	- 因為用了上面那個工具，所以我的 CapsLock 很常切換不了輸入法，剛剛好被學長推薦到了這個輸入法，使用了一陣子體驗還不錯，非常方便
 - **Yabai**
 	- 從 [AeroSpace](https://github.com/nikitabobko/AeroSpace) 兜兜轉轉最終回來了，詳情可以看[這篇文章](../posts/yabai-aerospace-yabai)

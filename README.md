@@ -51,7 +51,11 @@ draft: false
 
 ### Now 頁面
 
-`/now/`（[now page](https://nownownow.com/about)）的內容在 vault 的 `now/index.md`，圖片放同一個資料夾，改完記得更新 `updatedDate`。
+`/now/`（[now page](https://nownownow.com/about)）的每一則都是 vault 裡 `now/archive/<YYYY-MM-DD>/index.md`，照片放同一個資料夾。`/now/` 顯示日期最新的那一則，所有版本都列在 `/now/archive/`（依年份分組），各自的網址是 `/now/archive/<日期>/`。
+
+- 資料夾名稱就是那則的日期，要補零，例如 `2027-03-01`
+- frontmatter 只有 `title`（預設 `/NOW`）和 `description`；`description` 跟最新一則不同時，會顯示在 Archive 清單上
+- 封面固定是 `now/hero.png`，只在 `/now/` 顯示
 
 ## 結構
 
@@ -59,7 +63,7 @@ draft: false
 src/
 ├── components/   HomeHeader、PostGrid、CommunityCard、Sidebar、Search、TableOfContents…
 ├── layouts/      BaseLayout（首頁卡片網格 / 內頁側欄）
-├── pages/        /、/posts/[slug]/、/tags/、/category/、/now/、/search/
+├── pages/        /、/posts/[slug]/、/tags/、/category/、/now/、/now/archive/、/search/
 ├── styles/       global.css（設計 token）、prose.css（文章排版）
 └── consts.ts     站名、導覽、社群連結
 ```

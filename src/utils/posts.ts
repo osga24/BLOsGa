@@ -33,3 +33,9 @@ export function getExcerpt(post: Post, length = 110): string {
     .trim();
   return text.length > length ? `${text.slice(0, length)}…` : text;
 }
+
+/** Every /now version (now/archive/<date>/index.md), newest first. */
+export async function getNowVersions() {
+  const versions = await getCollection("now");
+  return versions.sort((a, b) => b.id.localeCompare(a.id));
+}
