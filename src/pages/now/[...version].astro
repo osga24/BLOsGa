@@ -43,7 +43,8 @@ const { title, description } = entry.data;
 
   <article data-pagefind-body={live ? "" : undefined}>
     <p class="meta-kicker" data-pagefind-ignore>
-      {entry.id === latest.id ? "Updated" : "Archived"} <time datetime={entry.id}>{entry.id}</time>
+      {entry.id === latest.id ? "Updated" : "Archived"} <time datetime={entry.id}>{entry.id}</time> ·
+      <a class="kicker-link" href="/now/archive/">Archive</a>
     </p>
     <h1 class="page-title" data-pagefind-meta="title">{title}</h1>
     {description && <p class="page-lead">{description}</p>}
@@ -79,6 +80,16 @@ const { title, description } = entry.data;
 <style>
   .prose {
     margin-top: 2.5rem;
+  }
+
+  .kicker-link {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    transition: color var(--theme-duration) var(--ease);
+  }
+
+  .kicker-link:hover {
+    color: var(--text);
   }
 
   .archive-link {
